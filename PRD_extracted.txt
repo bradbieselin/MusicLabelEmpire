@@ -1,0 +1,1193 @@
+
+MUSIC LABEL EMPIRE
+Idle / AFK Mobile Game
+Product Requirements Document + Claude Code Build Playbook
+ 
+Platform: iOS (React Native / Expo)
+Stack: Expo SDK 54 · Supabase · RevenueCat · Anthropic API
+Monetization: Ad-first (Rewarded + Interstitial) with optional IAP
+
+v1.0  |  2026
+
+1. Game Overview
+Music Label Empire is an idle/AFK mobile game where you play as the founder of a record label. You make the big calls: which artists to sign, what genres to invest in, which markets to expand into, and how to spend your label's budget. Everything else runs on autopilot. Songs generate streaming revenue while you sleep. Artists go on tour while you work. When you come back, the money is waiting.
+
+The game is built on the single most powerful hook in idle gaming: offline income with a cap. Your label keeps earning while the app is closed, but only up to a point. That cap is what brings players back multiple times a day to collect, reinvest, and make their next strategic move.
+
+There are zero games on iOS that have claimed this theme with quality execution. That is the entire opportunity.
+
+1.1 The Core Fantasy
+You are a music mogul. You started with nothing, a tiny office and one unproven artist. Now you run a global empire. Your artists top charts in every country. You have a stable of superstars, a roster of rising acts, and a catalog of songs that print money every hour.
+
+Every decision you make matters. The wrong genre pick in the wrong market costs you. The right artist signed at the right moment becomes a generational cash machine. That feeling, that you are the brain behind the empire, is what keeps players coming back.
+
+1.2 Target Audience
+Dimension
+Profile
+Age
+18 to 35 primary, 35 to 50 secondary
+Gender
+Skews female 55 / male 45 based on music interest data
+Casual gamer
+Plays 2 to 5 times per day in short sessions of 2 to 5 minutes
+Interests
+Music, pop culture, celebrity, entrepreneurship, fashion
+Plays
+Idle RPGs, tycoon sims, social games, lifestyle apps
+Why they stay
+Progress without pressure. Strategic decisions feel meaningful. Strong visual world.
+
+2. The Core Loop
+Every great idle game runs on one cycle: Action leads to Reward which enables Investment which unlocks bigger Actions. In Music Label Empire, that cycle looks like this:
+
+Step
+What Happens
+How It Feels
+ACTION
+You sign an artist, produce a song, or push a release into a new market
+You are the decision maker. Every tap has weight.
+REWARD
+The song generates streams. Artists earn tour money. Offline income accumulates.
+You open the app and see a stack of cash waiting for you.
+INVEST
+You spend earnings on better studios, bigger artists, new markets, or upgrades.
+Your empire visibly grows. New rooms, new stars on the roster wall.
+
+The loop runs on two timescales simultaneously:
+SHORT LOOP (2 to 5 minutes active): Open app, collect offline income, check chart positions, spend earnings, make one or two strategic decisions, close app.
+LONG LOOP (days to weeks): Build toward a Genre Domination event, hit a Prestige threshold, unlock a new market, complete a campaign arc.
+
+The player always has something to collect when they open the game, and always has a goal pulling them toward their next session. That is the entire retention engine.
+
+3. Game Mechanics
+3.1 Artists (Your Roster)
+Artists are the core asset of your label. Each artist has five stats that determine their value:
+
+Stat
+Range
+Effect
+Talent
+1 to 100
+Multiplies streaming revenue per song
+Star Power
+1 to 100
+Unlocks higher-tier collaborations and sync deals
+Fan Base
+0 to 10M
+Determines chart entry position and speed
+Genre Fit
+Primary / Secondary
+Boosts revenue when matched to active market trends
+Stamina
+1 to 100
+How long before they need a rest between tours or releases
+
+Artists are acquired by signing them. There are three signing methods:
+OPEN CALL: Free, once every 4 hours. Returns a common artist. Low talent ceiling.
+SCOUT NETWORK: Costs Hype (soft currency). Higher talent ceiling. Requires Scout Office upgrade.
+SUPERSTAR DRAFT: Costs Diamonds (hard currency) or a very rare rewarded ad chain. Guaranteed elite talent.
+
+Artists can be upgraded by investing Label XP into them. Upgrading increases their Talent, Star Power, and Fan Base over time. Max level is 50. At max level, an artist becomes a Legend and their passive streaming multiplier becomes permanent even through Prestige resets.
+
+3.2 Songs (Your Catalog)
+Songs are the revenue engine. Each song your label produces generates passive streaming income every minute, calculated as:
+
+  Stream Revenue/min = Artist Talent x Genre Multiplier x Chart Bonus x Studio Tier
+
+Producing a song requires:
+A signed artist with available stamina
+Studio time (Studio Tier determines how fast the song is produced)
+A Genre selection (Pop, Hip-Hop, R&B, EDM, Country, Latin, Rock, K-Pop)
+A Market target (US, UK, Europe, Asia, Latin America, Global)
+
+Songs have a lifecycle:
+Phase
+Duration
+Revenue Rate
+Hot Release
+First 24 hours
+3x multiplier, highest chart velocity
+Trending
+Days 2 to 7
+1.5x multiplier, stable chart position
+Catalog
+Week 2 onward
+1x multiplier, slow income but permanent
+Legacy
+If ever hit #1
+1.25x permanent bonus, catalog forever
+
+The player can have up to 3 songs in production simultaneously at the start. This cap increases with Studio upgrades, up to a max of 12 simultaneous productions at end-game.
+
+3.3 Offline Income (The Core Hook)
+When the player closes the app, every song in their catalog continues generating streaming revenue. The accumulation is capped at 8 hours. After 8 hours, earnings stop until the player opens the app and collects.
+
+This cap is the single most important design decision in the game. It creates the feeling of lost opportunity that brings players back. Eight hours is calibrated to match two natural sleep/wake cycles per day: morning collection and evening collection.
+
+The cap can be extended through upgrades:
+Management Office Lvl 2: Extends cap to 10 hours
+Management Office Lvl 4: Extends cap to 12 hours
+Rewarded ad: Double offline earnings for 2 hours (shown at collection moment)
+Prestige Bonus: Permanent 15% cap extension per prestige tier
+
+3.4 The Chart System
+Every song you release enters the Chart for its target Market and Genre. Chart position determines a revenue multiplier. Higher position means more simulated exposure, which means more streaming revenue.
+
+Chart Position
+Revenue Bonus
+Unlocks
+#1 (Number One)
++150%
+Legacy status, sync deal offers, collaboration requests
+Top 5
++80%
+Award nominations, brand deal triggers
+Top 10
++40%
+Festival booking offers
+Top 20
++15%
+Standard performance
+Below Top 20
+No bonus
+Song fades to catalog after 7 days
+
+Chart position is determined by a formula that combines: Artist Fan Base + Song Quality + Genre Trend Match + Label Prestige + any active Hype spend. Players can accelerate chart climbing by spending Hype (soft currency) or watching a rewarded ad for a temporary boost.
+
+3.5 Currency System
+The game uses a two-currency economy with one premium currency:
+
+Currency
+Earned By
+Spent On
+Notes
+Cash (soft)
+Streaming revenue, tours, events
+Studio upgrades, management hires, market expansion
+Primary resource. Earned passively.
+Hype (soft)
+Completing daily tasks, events, milestones
+Scout Network, chart boosts, production speed-ups
+Secondary soft currency. Earned through engagement.
+Diamonds (hard)
+IAP, milestone rewards (small amounts)
+Superstar Draft, instant production, cap removal
+Kept scarce. Players earn a small trickle F2P.
+
+3.6 Upgrades and Label Infrastructure
+The label itself has a physical space that grows as you upgrade it. Each room is a visible upgrade that changes the art and unlocks new mechanics. This is the progressive environment signaling that drives session length.
+
+Room / Asset
+Max Level
+What It Does
+Recording Studio
+10
+Increases song production speed and max simultaneous productions
+A&R Office
+8
+Increases talent of artists found in Scout Network
+Marketing Floor
+8
+Boosts chart climbing speed for all active songs
+Management Suite
+6
+Extends offline income cap and adds tour revenue
+Distribution Deal
+5
+Unlocks new markets for song releases
+Sync Licensing Dept
+4
+Generates passive income from TV/film placement deals
+Label Prestige Office
+3
+Required to access the Prestige reset system
+
+Upgrade costs follow exponential growth. Each level costs roughly 2.5x the previous level. This creates the natural plateau that triggers monetization offers at exactly the right psychological moment.
+
+3.7 Genres and Markets (Strategy Layer)
+Each of the 8 genres has a Trend Score that fluctuates on a weekly cycle. Releasing a song in a trending genre gives a chart bonus. Releasing in a fading genre gives a penalty. This is the primary strategic decision that keeps veteran players engaged.
+
+Markets have different base revenue rates and competition levels:
+Market
+Revenue Rate
+Competition
+Best For
+United States
+Highest
+Hardest to chart
+Pop, Hip-Hop, Country
+United Kingdom
+High
+Hard
+Pop, Rock, EDM
+Latin America
+Medium-High
+Medium
+Latin, Reggaeton, Pop
+Asia
+High
+Hard for Western acts
+K-Pop, EDM, Pop
+Europe
+Medium
+Medium
+EDM, Pop, Rock
+Global
+Massive
+Requires 3 previous #1s
+Only elite artists can go Global
+
+3.8 The Prestige System (Long-Term Retention)
+Prestige is the engine that keeps players engaged for months. When a player reaches Label Value of 500M (a milestone that takes roughly 3 to 4 weeks of regular play), they unlock the option to Prestige.
+
+Prestige resets the label back to the beginning with two major differences:
+You keep all Legend-tier artists (any artist who has reached max level and hit #1)
+You earn a permanent Prestige Bonus that increases all revenue by 25% per tier
+
+After a Prestige, the game feels fast. Revenue flows faster, artists level up faster, and the walls come down quicker. But the ceiling is higher. New mechanics unlock at higher Prestige tiers:
+Prestige 1: Supergroup mechanic (combine two Legend artists for a collab song with 5x revenue)
+Prestige 2: Label Acquisition (buy rival labels for their artist roster)
+Prestige 3: Festival Mode (run your own music festival, a week-long event with massive rewards)
+Prestige 4+: Legacy Mode (your label becomes a dynasty, historical chart records generate passive income)
+
+3.9 Daily Missions and Live Events
+Daily missions are the single most powerful retention tool after offline income. They exist to create a reason to open the app even on days when nothing exciting is happening in the main loop.
+
+Three daily missions always active, rotating each 24 hours. Examples:
+Release 2 songs today and earn 500K streams
+Spend 10,000 Hype on chart boosts
+Sign one new artist from the Scout Network
+Hit the Top 10 in any market
+Collect offline income twice
+
+Weekly events are bigger, 7-day challenges with leaderboard competition. Examples:
+GENRE WARS: Compete with other players to dominate a genre chart for the week
+DEBUT WEEK: Launch an artist from zero to Top 10 within 7 days
+GOLDEN RECORD CHASE: First player to hit 1 billion streams this week wins a rare artist
+
+Seasonal events (monthly) introduce limited-time mechanics, exclusive artists, and cosmetic rewards.
+
+3.10 Leaderboards
+Leaderboards use competitive pressure to keep players engaged and increase revenue per active user. Three leaderboard types:
+ALL TIME LABEL VALUE: Global ranking of total label net worth. The prestige metric.
+WEEKLY CHART KING: Who has the most songs in the Top 10 across all markets this week.
+STREAM COUNT: Total lifetime streams across your entire catalog.
+
+Players in the top 100 weekly receive Hype bonuses and exclusive cosmetic rewards (custom label logo frames, gold-plated office skins). This drives spending among competitive players.
+
+4. Progression Arc
+The game is designed to feel new and exciting across four distinct eras. Each era has a different feel, new mechanics, and a natural monetization moment.
+
+Era
+Timeline
+What Unlocks
+Monetization Trigger
+INDIE DAYS
+Days 1 to 7
+Basic studio, first 3 artists, US market, Pop and Hip-Hop genres, Daily Missions
+First offer at Day 3 when first song hits Top 10
+RISING LABEL
+Days 7 to 21
+Marketing Floor, UK and Latin markets, Scout Network, 5 active songs, Genre Trend system
+Offer when first plateau hit around Day 10
+MAJOR PLAYER
+Days 21 to 45
+Sync Licensing, Asia market, Collaboration songs, Weekly Events, Prestige available
+Prestige unlock moment - biggest conversion window
+EMPIRE MODE
+Day 45+
+Global market, Supergroup mechanic, Label Acquisition, Festival Mode, Legacy tracks
+Prestige 2+ offers to whales
+
+5. Monetization Strategy
+Music Label Empire is an ad-first game. The primary revenue comes from rewarded and interstitial ads. Optional IAP exists for players who want to go deeper, but the game is fully playable and enjoyable without ever spending a dollar.
+
+5.1 Ad Formats
+Rewarded Ads (Primary Revenue Driver)
+Rewarded ads are the best format for this genre. Players opt in, watch a 15 to 30 second video, and receive a meaningful in-game benefit. Target eCPM: $13 to $20 on US iOS. Completion rate above 95%.
+
+Rewarded ad placements in Music Label Empire:
+Placement
+Timing
+Reward Given
+Offline Income Boost
+At collection moment
+2x multiplier on what you just collected
+Chart Rocket
+Song detail screen
+Instant jump of 5 chart positions for 2 hours
+Studio Speed-Up
+Production in progress
+Skip 1 hour of production time
+Hype Burst
+After daily mission completion
+500 Hype bonus
+Extra Scout
+After free Open Call
+One additional free artist reveal
+Tour Bonus
+When artist returns from tour
+50% bonus on tour earnings
+
+Reward ads are capped at 6 per player per day to prevent fatigue. This keeps the feel of each ad feeling valuable rather than cheapening the reward.
+
+Interstitial Ads (Volume Revenue)
+Interstitials are shown only at natural session break points. Never during active gameplay. Target eCPM: $4.80 to $12 on US iOS. Cap at 1 every 3 minutes of active session.
+
+Approved interstitial moments:
+After collecting offline income and returning to the main dashboard
+After completing a daily mission
+After a song finishes production and enters the catalog
+When returning to the label after navigating away for 2+ minutes
+
+The first 3 minutes of every new player's session are completely ad-free. Players need to feel the game before they see anything commercial. This is the single most important rule for Day 1 retention.
+
+5.2 In-App Purchase Tiers (Optional)
+Product
+Price
+What It Includes
+Ad-Free Experience
+$4.99
+Removes interstitials. Rewarded ads remain available as player choice.
+Starter Pack
+$1.99
+500 Diamonds + 5000 Hype + 1 rare artist. Shown once at Day 3.
+Diamond Pack (Small)
+$4.99
+1200 Diamonds
+Diamond Pack (Large)
+$19.99
+6000 Diamonds + bonus Hype
+Label Gold Pass
+$9.99/mo
+Daily 300 Diamonds + 2x offline income cap + cosmetic gold office theme
+
+5.3 Monetization Trigger Moments
+Based on idle game research, players are 2.4x more likely to convert within 30 minutes of hitting a major progression milestone. These are the exact moments to surface IAP offers:
+First time a song hits #1 (Day 2 to 4 typically)
+First time the player hits an upgrade wall (Cash costs exceed their current holdings)
+First time an artist maxes out and becomes a Legend
+The Prestige unlock moment (biggest conversion window in the entire game)
+After any weekly event ends and the player can see their final rank
+
+6. UI Screen Map
+The game uses a 5-tab bottom navigation. All core loops are accessible within 2 taps from the main screen.
+
+Tab
+Screen Name
+What Is Here
+HOME
+Label Dashboard
+Cash balance, offline income collect button, current chart positions, label visual (changes with upgrades), news ticker of recent events
+ROSTER
+Artist Management
+Grid of signed artists with stats, upgrade buttons, assign to studio or tour, signing interface
+STUDIO
+Production Hub
+Active song productions with timers, song catalog with earnings per minute, release new song button, studio upgrade interface
+CHARTS
+Market Charts
+Real-time chart positions per market and genre, trend indicators, competitor label positions, chart rocket button
+EMPIRE
+Label HQ
+All upgrade rooms, leaderboard access, prestige button (when available), daily missions, active events, profile and settings
+
+6.1 Visual Design Direction
+The aesthetic is modern music industry. Think Spotify meets luxury brand. Dark backgrounds, gold accents, clean sans-serif typography, vibrant album art thumbnails.
+
+Primary background: Deep navy or near-black (#0D0D1A)
+Accent color: Gold (#C9A84C) for all premium elements and key CTAs
+Secondary accent: Coral red (#E94560) for urgency, hot releases, and chart movements
+Card backgrounds: Dark card (#1A1A2E) with subtle border
+Font: Inter or Nunito (clean, modern, readable on dark bg)
+Icons: Minimal, outline style. Music note, mic, headphone motifs.
+Artist cards: Album-art-style thumbnails with stat bars. Feels like a streaming app.
+
+7. Technical Architecture
+7.1 Tech Stack
+Layer
+Technology
+Frontend
+React Native with Expo SDK 54
+State Management
+Zustand (gameStore with persistence via AsyncStorage)
+Backend / Database
+Supabase (PostgreSQL) for leaderboards, player profiles, and event data
+Auth
+Supabase Auth (Google OAuth + Apple Sign-In required for iOS)
+Ads
+Google AdMob via react-native-google-mobile-ads (mediation with MAX/AppLovin for eCPM optimization)
+IAP
+RevenueCat (same setup as existing projects)
+Notifications
+Expo Notifications for offline income cap alerts and daily mission reminders
+Analytics
+PostHog or Mixpanel for retention and funnel tracking
+
+7.2 Core Game State (gameStore)
+All game state lives in a Zustand store and is persisted to AsyncStorage. Supabase sync happens on login and on major milestones for leaderboard updates only.
+
+interface GameState {
+  // Core resources
+  cash: number;                    // Soft currency
+  hype: number;                    // Secondary soft currency
+  diamonds: number;                // Hard currency
+  labelValue: number;              // Prestige trigger threshold
+ 
+  // Label infrastructure
+  studioLevel: number;             // 1-10
+  anrOfficeLevel: number;          // 1-8
+  marketingFloorLevel: number;     // 1-8
+  managementSuiteLevel: number;    // 1-6
+  distributionDealLevel: number;   // 1-5
+  syncLicensingLevel: number;      // 1-4
+  prestigeOfficeLevel: number;     // 1-3
+ 
+  // Artists
+  signedArtists: Artist[];
+  lastOpenCallTime: number;        // Unix timestamp
+ 
+  // Songs / Catalog
+  activeSongs: Song[];             // In production
+  catalog: Song[];                 // Released songs
+ 
+  // Offline income
+  lastCollectionTime: number;      // Unix timestamp
+  offlineCapHours: number;         // Default 8, upgradeable
+ 
+  // Progression
+  prestigeTier: number;
+  legendArtists: Artist[];         // Kept through prestige
+  unlockedMarkets: Market[];
+ 
+  // Daily
+  dailyMissions: Mission[];
+  dailyAdsWatched: number;         // Cap at 6
+  lastMissionReset: number;        // Unix timestamp
+}
+
+7.3 Supabase Schema
+Supabase handles only data that needs to be server-side: leaderboards, player identity, and event participation. The rest is local-first for performance and offline capability.
+
+Table
+Key Columns
+Purpose
+players
+id, auth_id, username, created_at
+Player identity and profile
+leaderboard_snapshots
+player_id, label_value, weekly_streams, chart_kings, week_of
+Weekly leaderboard data, reset every Monday
+game_saves
+player_id, save_data (jsonb), updated_at
+Cloud save backup of full game state
+events
+id, type, name, starts_at, ends_at, rewards (jsonb)
+Server-defined live events and seasonal content
+event_participation
+player_id, event_id, score, rank, completed_at
+Track player progress in active events
+
+8. Push Notification Strategy
+Push notifications are the most direct driver of daily active users. These four notification types should be in the first build:
+
+Trigger
+Timing
+Message Example
+Offline cap reached
+When 8-hour cap hits
+Your label earned $2.4M while you were gone. Come collect!
+Song hits Top 10
+Real-time when chart updates
+BREAKING: Maya Chen just hit #7 in the US. She is going up.
+Daily missions reset
+Every 24 hours at set time
+New missions are live. Complete all 3 for 1000 Hype bonus.
+Weekly event ending
+2 hours before event closes
+Genre Wars ends in 2 hours. You are ranked 14th. Push now.
+
+9. Claude Code CLI Build Playbook
+These prompts are designed to be run one per fresh Claude Code session. Each prompt is self-contained. Run them in order. Do not combine or skip prompts.
+
+Before starting: Initialize a new Expo project, connect your Supabase project, and add your RevenueCat API keys to a .env file. The prompts below assume those are in place.
+
+In each prompt below, replace bracketed values with your actual project values before running.
+
+PROMPT 01: Project Scaffold + CLAUDE.md
+You are building an iOS idle/AFK game called Music Label Empire using React Native
+with Expo SDK 54. The player runs a record label. Core loop: sign artists, produce
+songs, earn passive streaming revenue, collect offline income, upgrade the label.
+ 
+Set up the full project scaffold with this exact structure:
+ 
+/src
+  /screens
+    HomeScreen.tsx
+    RosterScreen.tsx
+    StudioScreen.tsx
+    ChartsScreen.tsx
+    EmpireScreen.tsx
+  /components
+    ArtistCard.tsx
+    SongCard.tsx
+    CurrencyBar.tsx
+    UpgradeButton.tsx
+    RewardedAdButton.tsx
+    OfflineIncomeModal.tsx
+  /store
+    gameStore.ts
+  /constants
+    artists.ts
+    songs.ts
+    upgrades.ts
+    markets.ts
+    genres.ts
+  /utils
+    calculations.ts
+    formatting.ts
+    notifications.ts
+  /navigation
+    AppNavigator.tsx
+ 
+Install these packages: zustand, @react-native-async-storage/async-storage,
+expo-notifications, react-native-google-mobile-ads, @react-navigation/native,
+@react-navigation/bottom-tabs.
+ 
+Create a CLAUDE.md file at the root with: project name, tech stack, color palette
+(bg #0D0D1A, card #1A1A2E, accent gold #C9A84C, accent red #E94560, text white),
+font (Inter or system), and a brief description of each store slice.
+ 
+Set up the bottom tab navigator with 5 tabs: Home, Roster, Studio, Charts, Empire.
+Use music-themed icons. Apply the dark color palette globally.
+ 
+Do not build any game logic yet. Scaffold only.
+
+PROMPT 02: Game Store + Core Data Types
+Build the complete Zustand gameStore for Music Label Empire.
+ 
+TYPES to define in /src/types/game.ts:
+ 
+Artist: { id, name, talent (1-100), starPower (1-100), fanBase (number),
+  primaryGenre, secondaryGenre, stamina (1-100), level (1-50),
+  isLegend (bool), isOnTour (bool), tourEndTime (timestamp|null),
+  assignedToStudio (bool) }
+ 
+Song: { id, artistId, title, genre, market, productionStartTime,
+  productionDuration (ms), isReleased (bool), releaseTime (timestamp|null),
+  chartPositions (Record<Market, number>), revenuePerMinute (number),
+  isLegacy (bool), phase ('production'|'hot'|'trending'|'catalog'|'legacy') }
+ 
+LabelUpgrades: { studioLevel, anrOfficeLevel, marketingFloorLevel,
+  managementSuiteLevel, distributionDealLevel, syncLicensingLevel,
+  prestigeOfficeLevel }
+ 
+Mission: { id, description, target, progress, reward, rewardType, completed }
+ 
+GameState: {
+  // Currency
+  cash, hype, diamonds, labelValue
+  // Infrastructure  
+  upgrades: LabelUpgrades
+  // Artists
+  signedArtists: Artist[], legendArtists: Artist[]
+  lastOpenCallTime: number
+  // Songs
+  activeSongs: Song[], catalog: Song[]
+  // Offline
+  lastCollectionTime: number, offlineCapHours: number
+  // Progression
+  prestigeTier: number, unlockedMarkets: string[]
+  // Daily
+  dailyMissions: Mission[], dailyAdsWatched: number, lastMissionReset: number
+}
+ 
+ACTIONS to implement:
+- collectOfflineIncome(): calculates time delta, applies cap, adds to cash
+- signArtist(artist: Artist): adds to signedArtists
+- startProduction(artistId, genre, market): creates Song in activeSongs
+- releaseCompletedSongs(): moves finished songs to catalog, calculates revenuePerMinute
+- upgradeRoom(room: keyof LabelUpgrades): deducts cost, increments level
+- collectStreamingRevenue(): runs every 60 seconds, adds passive income
+- watchRewardedAd(placement): applies correct reward based on placement type
+- completeMission(missionId): marks done, awards reward
+- prestige(): resets state but keeps legendArtists and adds prestige tier bonus
+ 
+Persist full state to AsyncStorage on every action. Load and rehydrate on app start.
+
+PROMPT 03: Calculations Engine
+Build the core math engine in /src/utils/calculations.ts for Music Label Empire.
+ 
+These functions must be exact. They drive all game balance.
+ 
+REVENUE CALCULATION:
+calculateRevenuePerMinute(artist: Artist, song: Song, upgrades: LabelUpgrades): number
+  Formula: artist.talent * genreMultiplier * chartBonus * studioTierMultiplier
+  genreMultiplier: trending genre = 1.5, normal = 1.0, fading = 0.7
+  chartBonus: #1 = 2.5, top5 = 1.8, top10 = 1.4, top20 = 1.15, below = 1.0
+  studioTierMultiplier: studioLevel * 0.15 + 1.0
+ 
+OFFLINE INCOME:
+calculateOfflineIncome(lastCollectionTime: number, catalog: Song[],
+  offlineCapHours: number): number
+  - Cap at offlineCapHours * 60 minutes of earnings
+  - Sum revenuePerMinute across all catalog songs
+  - Apply 80% efficiency penalty (offline is less efficient than active)
+ 
+UPGRADE COSTS (exponential):
+getUpgradeCost(room: string, currentLevel: number): number
+  Base costs per room: studio=500, anr=800, marketing=1200, management=2000,
+  distribution=5000, sync=8000, prestige=20000
+  Formula: baseCost * Math.pow(2.5, currentLevel)
+ 
+PRODUCTION TIME:
+getProductionTime(studioLevel: number): number (milliseconds)
+  Base: 2 hours. Reduce by 12% per studio level.
+ 
+CHART POSITION:
+calculateChartPosition(artist: Artist, song: Song, marketCompetition: number,
+  marketingLevel: number, prestigeTier: number): number (1-100)
+  Formula: (artist.fanBase / 100000) + (artist.talent * 0.3) + 
+           (marketingLevel * 5) + (prestigeTier * 10) - marketCompetition
+  Clamp result between 1 and 100.
+ 
+PRESTIGE REVENUE BONUS:
+getPrestigeMultiplier(prestigeTier: number): number
+  Returns 1 + (prestigeTier * 0.25)
+ 
+OPEN CALL COOLDOWN:
+isOpenCallAvailable(lastOpenCallTime: number): boolean
+  Returns true if 4 hours have passed since lastOpenCallTime
+ 
+Include full TypeScript types. Export all functions. Add JSDoc comments.
+
+PROMPT 04: Home Screen + Offline Income Collection
+Build the HomeScreen for Music Label Empire. This is the most important screen.
+Player sees it first every session.
+ 
+Design specs (dark music industry aesthetic):
+- Background: #0D0D1A
+- Full screen layout, no scroll needed for above-fold content
+ 
+TOP SECTION - Currency Bar (always visible):
+  Cash display with $ formatting (auto-abbreviate: K, M, B, T)
+  Hype display with lightning bolt icon
+  Diamonds display with gem icon
+  Small horizontal bar, gold (#C9A84C) accent
+ 
+CENTER SECTION - Label Visual:
+  A large card showing the label name and a visual that evolves with upgrade level
+  For now use a placeholder gradient card that changes color based on studioLevel
+  Label name (editable, stored in gameStore)
+  Current Label Value displayed prominently
+ 
+CHART TICKER:
+  Horizontal scrolling news ticker at bottom of label card
+  Shows current chart positions: "Maya Chen - #4 US Pop | DJ Nova - #12 UK EDM | ..."
+ 
+COLLECT BUTTON:
+  Large prominent button: "COLLECT EARNINGS"
+  Shows accumulated offline income amount above button
+  When tapped: show OfflineIncomeModal
+  If less than 5 minutes accumulated: show small "collecting..." state instead
+ 
+OfflineIncomeModal component:
+  Slide up from bottom
+  Shows: "While you were away... Your label earned $X"
+  Two buttons: "COLLECT" (collects base amount) and "2X WITH AD" (shows rewarded ad first)
+  After collection: animate cash counter incrementing
+  Auto-dismiss after 3 seconds if no interaction
+ 
+DAILY MISSIONS preview:
+  3 small mission cards at bottom showing progress bars
+  Tap to expand to full mission view
+  Completed missions show green checkmark
+ 
+Wire all actions to the gameStore. No placeholder data. Real calculated values only.
+
+PROMPT 05: Artist Roster Screen
+Build the RosterScreen for Music Label Empire. This is where players manage their artists.
+ 
+LAYOUT:
+- Dark background #0D0D1A
+- Top: Screen title "YOUR ROSTER" + signed artist count
+- Main: Scrollable grid of ArtistCards (2 per row)
+- Bottom sticky button: "SIGN NEW ARTIST" (opens signing modal)
+ 
+ArtistCard component (takes Artist as prop):
+  Size: roughly half screen width, tall card
+  Background: #1A1A2E with gold border if Legend
+  Top: Artist avatar placeholder (colored circle with initials)
+  Artist name, primary genre tag (colored pill)
+  Stat bars for Talent, Star Power, Stamina (thin progress bars)
+  Fan Base displayed as number with abbreviation
+  Bottom row: current status badge (Available / In Studio / On Tour)
+  Level badge top-right (Lvl 12 etc)
+  Tap card: opens ArtistDetailModal
+ 
+ArtistDetailModal (full screen slide-up):
+  Artist full stats
+  ASSIGN TO STUDIO button (if available and studio has capacity)
+  SEND ON TOUR button (if available, starts tour timer)
+  UPGRADE button: costs Hype, increases talent by 2-5 points
+  Progress bar showing XP toward next level
+  If Legend: gold glow border, "LEGEND" badge
+ 
+Signing Interface (modal, triggered by "SIGN NEW ARTIST"):
+  Three tabs: OPEN CALL / SCOUT NETWORK / SUPERSTAR DRAFT
+  Open Call: Shows "Available in Xh Xm" countdown if on cooldown, else a button
+    Tapping calls a simple random artist generator from /src/constants/artists.ts
+  Scout Network: Shows cost in Hype, returns artist with higher talent floor (min 40)
+  Superstar Draft: Shows cost in Diamonds, guaranteed talent 80+
+ 
+/src/constants/artists.ts should have 50 pre-defined artist objects with names,
+genres, and base stats at different talent tiers (common 20-40, rare 40-70, elite 70-100).
+Make the names diverse, creative, and music-industry appropriate.
+
+PROMPT 06: Studio Screen + Song Production
+Build the StudioScreen for Music Label Empire. This is where songs are made.
+ 
+LAYOUT:
+- Dark bg, two sections separated by a divider
+- TOP HALF: Active Productions (songs being made right now)
+- BOTTOM HALF: Song Catalog (released songs earning revenue)
+- Floating action button bottom-right: + NEW SONG
+ 
+ACTIVE PRODUCTIONS section:
+  If no songs in production: empty state with "Tap + to produce your first song"
+  Each active song shows as a card:
+    Artist name + song title (auto-generated from genre + adjective combos)
+    Genre tag + Target market tag
+    Circular progress timer showing % complete and time remaining
+    "SPEED UP (1hr)" button: costs 100 Hype OR shows rewarded ad offer
+  Max cards based on studioLevel (starts at 3, max 12)
+ 
+CATALOG section:
+  Scrollable list, sorted by revenue/min descending
+  Each catalog song shows:
+    Song title + artist name
+    Phase badge: HOT (red pulse) / TRENDING (orange) / CATALOG (gray) / LEGACY (gold)
+    Revenue per minute display: "$X.XX/min"
+    Chart positions: small flags for each market with position number
+    If hot release: countdown to phase change
+ 
+NEW SONG MODAL (triggered by + button):
+  Step 1: Pick artist (shows available artists from roster, grayed out if on tour)
+  Step 2: Pick genre (8 options as colored pills, trending genre highlighted with +)
+  Step 3: Pick market (show unlocked markets, locked ones shown grayed with lock icon)
+  Step 4: Confirm - shows estimated revenue/min and production time
+  Confirm deducts no cost but requires artist to be available
+ 
+Auto-generation system for song titles:
+  Combine a random adjective + genre noun + optional feature marker
+  Examples: "Golden Nights", "Neon Dreams (ft. Maya)", "Borrowed Time"
+  Store 100 adjectives and 100 nouns in constants/songs.ts
+
+PROMPT 07: Charts Screen
+Build the ChartsScreen for Music Label Empire. This is the competitive intelligence hub.
+ 
+LAYOUT:
+- Market selector at top: horizontal scrollable pills for each unlocked market
+  US | UK | EUROPE | LATIN AMERICA | ASIA | GLOBAL (locked until Prestige 2)
+- Genre filter below: ALL | POP | HIP-HOP | R&B | EDM | COUNTRY | LATIN | ROCK | K-POP
+- Main chart list (positions 1 to 20)
+- Genre Trend Panel (collapsible, bottom)
+ 
+CHART LIST:
+  Numbered list 1-20
+  Each entry shows: Position | Song title | Artist name | Label name | Genre
+  YOUR songs highlighted with gold left border
+  Position change indicator: green up arrow, red down arrow, or dash
+  Tapping your song shows quick action: "CHART ROCKET" (ad or Hype)
+ 
+GENRE TREND PANEL:
+  8 genre cards in a 2x4 grid
+  Each shows: Genre name, Trend Score bar (1-10), direction arrow
+  Trending (8-10): green glow, "HOT" badge
+  Normal (4-7): neutral
+  Fading (1-3): gray with down arrow, "COOLING" badge
+  Update trend scores on a 7-day cycle using seeded randomness based on week number
+ 
+Chart positions must pull from gameStore catalog songs.
+Competitor positions are simulated: generate 15 to 19 fake competitor songs per chart
+with random labels and artists from a pool in constants. These never change mid-session
+but randomize on each app launch. Make the competitor names feel real and diverse.
+
+PROMPT 08: Empire Screen + Upgrades
+Build the EmpireScreen for Music Label Empire. This is where the label grows.
+ 
+LAYOUT:
+- Header: Label name + Prestige Tier badge + Label Value
+- Tabs within screen: UPGRADES | MISSIONS | EVENTS | LEADERBOARD
+ 
+UPGRADES TAB:
+  Show each room as an upgrade card:
+    Room name + current level (e.g. "Recording Studio Lvl 3")
+    Description of what the next level does
+    Cost display (from getUpgradeCost calculation)
+    UPGRADE button: green if affordable, gray if not
+    Visual: small icon representing each room type
+  Rooms: Recording Studio, A&R Office, Marketing Floor, Management Suite,
+         Distribution Deal, Sync Licensing Department
+  Prestige Office shown separately at bottom with a golden border when available
+ 
+  When player can afford an upgrade: pulse animation on UPGRADE button
+  When player upgrades: brief celebration animation, update store
+ 
+MISSIONS TAB:
+  3 daily missions with progress bars
+  Each shows: mission description, progress (e.g. 2/3 songs released), reward badge
+  Completed missions: green, claim button active
+  Claiming: adds reward to store, plays success animation
+  Reset countdown timer showing time until next daily reset
+ 
+EVENTS TAB:
+  Active weekly event card (full width)
+  Event name, description, time remaining, player's current score and rank
+  Progress bar toward event milestones
+  Milestone rewards listed with lock/unlock state
+ 
+LEADERBOARD TAB:
+  Three sub-tabs: LABEL VALUE | WEEKLY STREAMS | CHART KINGS
+  Scrollable list top 100 players
+  Current player highlighted with gold background
+  Rank, username, score
+  For now: populate with 99 fake players from a generated list + real player at their rank
+  Supabase integration will replace this in a later prompt
+
+PROMPT 09: Passive Income Engine + Background Timers
+Build the passive income and timing systems for Music Label Empire. This is critical
+for the idle mechanic to work correctly.
+ 
+STREAMING REVENUE ENGINE:
+Create a hook: useStreamingEngine()
+  - Runs on a 60-second interval while app is in foreground
+  - Every tick: sum revenuePerMinute across all catalog songs
+  - Apply prestige multiplier from getPrestigeMultiplier()
+  - Add result to gameStore.cash
+  - Update labelValue by same amount
+  - Log tick to console in development
+ 
+SONG PHASE MANAGEMENT:
+Check on every foreground tick + on app resume:
+  - If song.isReleased and time since release < 24h: phase = 'hot'
+  - If 24h to 7d: phase = 'trending'  
+  - If > 7d: phase = 'catalog'
+  - If ever was #1 chart position: phase = 'legacy', revenuePerMinute *= 1.25
+ 
+PRODUCTION COMPLETION:
+  - Check activeSongs on every tick
+  - If (Date.now() - productionStartTime) >= productionDuration: auto-release
+  - Move from activeSongs to catalog, set isReleased=true, set releaseTime
+  - Calculate initial chart position using calculateChartPosition()
+  - Send local notification: "Song ready!"
+ 
+TOUR SYSTEM:
+  - Artist.isOnTour = true, tourEndTime = now + 4 hours
+  - Every tick: check if tourEndTime has passed
+  - On return: artist.isOnTour = false, award cash = artist.talent * 5000
+  - Send notification when tour completes
+ 
+OFFLINE INCOME:
+  - On app foreground resume: calculate time since lastCollectionTime
+  - If time > 5 minutes: show OfflineIncomeModal automatically
+  - If app was backgrounded for > offlineCapHours: cap at max
+ 
+APP STATE LISTENER:
+  Use AppState from React Native to detect foreground/background transitions
+  On foreground: run all completion checks immediately before starting intervals
+  On background: clear all intervals, record backgroundTime
+ 
+Handle edge cases: very long offline periods (weeks), first-ever launch,
+device time changes. Clamp all calculated values to sane maximums.
+
+PROMPT 10: Ad Integration (Google AdMob)
+Integrate Google AdMob rewarded and interstitial ads into Music Label Empire.
+ 
+Install: react-native-google-mobile-ads
+Configure app.json with AdMob app ID.
+Use TEST ad unit IDs during development (real IDs swapped at build time via env vars).
+ 
+REWARDED ADS:
+Create /src/hooks/useRewardedAd.ts
+ 
+Placements and their rewards (map from AdPlacement enum):
+  OFFLINE_INCOME_BOOST: doubles the amount just collected
+  CHART_ROCKET: moves active song up 5 chart positions for 2 hours, adds chartRocketActive flag
+  STUDIO_SPEED_UP: skips 1 hour of production on selected song
+  HYPE_BURST: adds 500 Hype
+  EXTRA_SCOUT: triggers additional Open Call (ignores cooldown this once)
+  TOUR_BONUS: adds 50% to tour earnings when artist returns
+ 
+Hook API:
+  const { showAd, isLoading, isAvailable } = useRewardedAd(placement)
+  showAd() returns Promise<boolean> (true = reward earned, false = skipped/error)
+ 
+Logic:
+  - Preload next ad immediately after previous one is shown
+  - Check dailyAdsWatched in store - if >= 6, isAvailable = false
+  - On reward: increment dailyAdsWatched, apply reward via store action
+  - Reset dailyAdsWatched at midnight
+ 
+INTERSTITIAL ADS:
+Create /src/hooks/useInterstitialAd.ts
+ 
+Show interstitial only at these moments (enforce via a single showInterstitialIfReady() function):
+  - After collecting offline income (30 second delay after modal dismisses)
+  - After completing a daily mission
+  - After a song finishes production
+  - Never within 3 minutes of app launch
+  - Never more than once per 3 minutes
+ 
+Track lastInterstitialTime in gameStore. Enforce cooldown strictly.
+ 
+REWARDEDAD BUTTON COMPONENT:
+Update /src/components/RewardedAdButton.tsx
+Props: placement, label (string), onReward (callback), style
+Shows: camera/video icon + label text
+Disabled state when ad not available or daily cap hit
+Loading spinner while ad loads
+
+PROMPT 11: Prestige System + Notifications
+Build the Prestige system and push notification setup for Music Label Empire.
+ 
+PRESTIGE SYSTEM:
+The Prestige unlock appears in the Empire screen when labelValue >= 500,000,000.
+ 
+Prestige flow:
+1. Player taps PRESTIGE on Prestige Office upgrade card (must be level 1+)
+2. Show PrestigeConfirmModal:
+   "Your label is worth $500M. Prestige to earn a permanent 25% income bonus.
+    You keep: X Legend artists. You lose: everything else. Are you sure?"
+   Show list of Legend artists they keep
+   Two buttons: PRESTIGE NOW | NOT YET
+3. If confirmed: run prestige() action in store
+   - prestigeTier += 1
+   - Reset: cash=0, hype=0, studioLevel=1, all upgrades reset
+   - Keep: legendArtists, diamonds, prestigeTier
+   - Clear signedArtists (except legends), clear catalog, clear activeSongs
+   - Apply prestige bonus: all future revenue * getPrestigeMultiplier(prestigeTier)
+4. Show celebration screen: "PRESTIGE ACHIEVED - Tier X" with confetti
+5. Navigate to HomeScreen, game resumes from scratch but faster
+ 
+Post-prestige unlocks by tier:
+  Tier 1: Supergroup button appears on Roster (combine 2 legends for 5x revenue collab)
+  Tier 2: Label Acquisition tab in Empire (buy fake rival labels for their artist pool)
+  Tier 3+: Festival Mode event unlocks (month-long event, massive rewards)
+ 
+PUSH NOTIFICATIONS:
+Set up expo-notifications fully.
+ 
+Request permissions on first launch (after first successful offline income collection).
+ 
+Schedule these local notifications:
+  1. OFFLINE CAP: scheduled offlineCapHours after lastCollectionTime
+     Title: "Your label is full!" Body: "Come collect before you miss out."
+     Cancel and reschedule every time player collects.
+  
+  2. DAILY MISSIONS RESET: every day at 9am player local time
+     Title: "New missions are live" Body: "Complete all 3 for bonus Hype."
+  
+  3. TOUR RETURN: scheduled at artist.tourEndTime
+     Title: "[Artist name] is back from tour!" Body: "Tap to collect their earnings."
+     Cancel if artist tour cancelled.
+ 
+  4. WEEKLY EVENT WARNING: 2 hours before any active event ends (pull from gameStore events)
+ 
+Create /src/utils/notifications.ts with:
+  scheduleOfflineCapNotification(capHours)
+  cancelOfflineCapNotification()
+  scheduleTourReturnNotification(artist: Artist)
+  scheduleDailyMissionNotification()
+  cancelAllNotifications()
+
+PROMPT 12: Supabase Integration + Leaderboards
+Connect Music Label Empire to Supabase for leaderboards, cloud saves, and auth.
+ 
+SUPABASE SETUP:
+Create /src/lib/supabase.ts with client initialization.
+Use environment variables for URL and anon key.
+ 
+AUTH:
+Implement in /src/screens/AuthScreen.tsx and /src/store/authStore.ts
+  - Google OAuth via Supabase Auth
+  - Apple Sign-In (required since Google login exists)
+  - Guest mode: player can play without signing in, but leaderboard is disabled
+  - On first sign-in: create players record if not exists
+  - On subsequent sign-ins: load cloud save if newer than local save
+ 
+CLOUD SAVE:
+Sync strategy: local-first, cloud backup
+  - Save to Supabase game_saves table on: prestige, leaderboard update, app background
+  - On fresh install + sign in: compare cloud save vs local, take the newer one
+  - game_saves table: player_id (fk), save_data (jsonb), updated_at
+ 
+LEADERBOARD:
+Replace fake data in EmpireScreen leaderboard tab with real Supabase queries.
+ 
+Push player stats to leaderboard_snapshots:
+  - Trigger on: prestige, every 1 hour while app active, app background
+  - Update or insert: player_id, label_value (current), weekly_streams (this week total),
+    chart_kings (count of current #1 positions), week_of (start of current week)
+ 
+Query leaderboard:
+  - fetchLabelValueLeaderboard(): top 100 by label_value
+  - fetchWeeklyStreamsLeaderboard(): top 100 by weekly_streams this week
+  - fetchChartKingsLeaderboard(): top 100 by chart_kings this week
+  - Include player's own rank even if outside top 100 (use RPC or separate query)
+ 
+Enable Row Level Security on all tables:
+  - players: read all, write own
+  - leaderboard_snapshots: read all, write own
+  - game_saves: read own, write own
+ 
+Display the real leaderboard data in EmpireScreen.
+Show loading skeletons while data fetches. Handle offline gracefully.
+
+PROMPT 13: RevenueCat IAP Integration
+Integrate RevenueCat for in-app purchases in Music Label Empire.
+ 
+Install: react-native-purchases
+ 
+PRODUCTS (configure in RevenueCat dashboard):
+  music_label_adfree: $4.99 one-time - removes interstitial ads
+  music_label_starter: $1.99 one-time - 500 diamonds + 5000 hype + 1 rare artist
+  music_label_diamonds_sm: $4.99 one-time - 1200 diamonds
+  music_label_diamonds_lg: $19.99 one-time - 6000 diamonds + 10000 hype
+  music_label_gold_pass: $9.99/month subscription - daily 300 diamonds + 2x offline cap
+ 
+ENTITLEMENTS:
+  ad_free: granted by music_label_adfree
+  gold_pass: granted by music_label_gold_pass
+ 
+Setup /src/lib/purchases.ts:
+  initializePurchases(userId: string): configures with API key and user ID
+  purchaseProduct(productId: string): handles purchase flow + error handling
+  restorePurchases(): restores previous purchases
+  checkEntitlement(entitlement: string): returns boolean
+ 
+Store entitlement state in authStore:
+  isAdFree: boolean
+  hasGoldPass: boolean
+  
+Apply entitlements:
+  - isAdFree: skip showInterstitialIfReady() entirely
+  - hasGoldPass: daily 300 diamonds credited, offline cap * 2 multiplier applied
+ 
+IAP OFFER MOMENTS:
+Create /src/components/IAPOfferModal.tsx
+  Triggered contextually (never on first launch, never more than once per 24h):
+  - STARTER PACK: shown once at Day 3 (72h after first install)
+  - GOLD PASS: shown after first prestige unlock
+  - AD FREE: shown after 3rd interstitial in one session
+  
+Modal design: dark bg, gold accents, clear value proposition, one-tap purchase.
+Always include a visible dismiss button. Never use dark patterns.
+
+PROMPT 14: Polish Pass - Animations + Sound
+Polish pass for Music Label Empire. Add animations and audio feedback.
+ 
+ANIMATIONS (use react-native-reanimated):
+ 
+Cash Counter:
+  When cash increases: animated number roll-up effect
+  Duration 800ms, easing out
+  Apply to CurrencyBar cash display
+ 
+Collect Button:
+  Pulse animation when offline income is available
+  Scale 1.0 -> 1.05 -> 1.0 on 2 second loop
+  Stop pulsing after player taps
+ 
+Chart Position Changes:
+  When song moves up chart: green number animates up from below
+  When song moves down: red number drops down
+  Duration 400ms
+ 
+Upgrade Success:
+  Room card flashes gold briefly after upgrade
+  Small particle burst (4-6 gold dots scatter from button)
+ 
+Artist Signing:
+  New artist card slides in from right when signed
+  If elite artist: add golden glow pulse for 2 seconds
+ 
+Song Production Complete:
+  Progress ring fills with a smooth animation over the final 5 seconds
+  Flash white when complete
+ 
+AUDIO (use expo-av):
+Sound effects (use free royalty-free sounds):
+  cash_collect.mp3: coin/cash sound on income collection
+  upgrade.mp3: satisfying click/level-up tone
+  chart_rise.mp3: ascending musical note on chart position improvement
+  song_complete.mp3: short musical fanfare on song release
+  prestige.mp3: epic orchestral hit on prestige
+ 
+All audio off by default. Settings toggle in Empire screen profile section.
+Preload sounds on app start. Keep files under 100kb each.
+ 
+HAPTICS:
+Use expo-haptics for:
+  - Light impact on any button tap
+  - Medium impact on collecting income
+  - Heavy impact on prestige confirmation
+  - Notification feedback on mission completion
+
+PROMPT 15: App Store Prep + Final Build
+Prepare Music Label Empire for App Store submission.
+ 
+APP ICON:
+  Create app icon concept using the game palette:
+  Deep dark background (#0D0D1A), a gold vinyl record or microphone silhouette,
+  subtle crown or star above it to signal empire/achievement.
+  Generate as 1024x1024px SVG first, then export to PNG.
+  Required sizes: 1024, 180, 120, 87, 80, 76, 60, 58, 40, 29, 20px
+  Use Expo's icon configuration in app.json.
+ 
+APP STORE METADATA:
+  App Name: Music Label Empire
+  Subtitle: Idle Music Tycoon Game
+  
+  Description (under 4000 chars):
+  Write a compelling App Store description covering:
+  - Core fantasy (you are a music mogul)
+  - Key features (artists, songs, charts, prestige)
+  - What makes it different (strategic decisions, not just idle waiting)
+  - Call to action
+  
+  Keywords (100 char limit): idle game, music game, tycoon, AFK, record label,
+  idle tycoon, music empire, clicker, strategy, simulation
+ 
+PRIVACY POLICY:
+  Create a simple privacy policy page URL for submission.
+  Note what data is collected: email (auth), gameplay stats (leaderboard), ad identifiers.
+ 
+app.json FINAL CONFIG:
+  bundleIdentifier: com.[yourname].musiclabelempire
+  version: 1.0.0
+  buildNumber: 1
+  orientation: portrait only
+  supportsTablet: false (phone only for v1)
+  usesAppleSignIn: true
+  
+EAS BUILD:
+  Run: eas build --platform ios --profile production
+  Ensure all environment variables are set in EAS secrets:
+    SUPABASE_URL, SUPABASE_ANON_KEY
+    REVENUECAT_API_KEY_IOS
+    ADMOB_APP_ID_IOS
+    ADMOB_REWARDED_AD_UNIT_ID
+    ADMOB_INTERSTITIAL_AD_UNIT_ID
+ 
+PRE-SUBMISSION CHECKLIST:
+  - Apple Sign-In implemented and working
+  - All IAP products approved in App Store Connect
+  - Privacy policy URL live and accessible
+  - App does not crash on launch on fresh install
+  - All ad placements use production ad unit IDs
+  - RevenueCat sandbox testing completed
+  - No debug logs in production build
+  - App rating prompt implemented with expo-store-review (trigger after first Top 10 chart entry)
+
+Music Label Empire PRD v1.0  |  Built with Claude
